@@ -800,6 +800,13 @@
   .nt-pz { display: flex; justify-content: space-between; align-items: baseline; }
   .nt-pz span { font: 400 calc(11 * var(--u))/1 'Space Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: #8C8C8C; }
   .nt-pz b { font: 400 calc(15 * var(--u))/1 'Space Mono', monospace; color: #FFC940; }
+/* Big names fit whole (owner 2026-11-29: "make them fit fully; a two-word
+   name goes onto another line"). Never cut with "…", never split inside a
+   word: fitNames() below shrinks the font until the longest word fits. */
+.ch-name { display: block; }
+.tv-name { display: inline-block; vertical-align: top; }
+.tv-name, .ch-name { max-width: 100%; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: normal; word-break: keep-all; }
+.tv-name.fit-2, .ch-name.fit-2 { line-height: .92 !important; }
 </style>
 </head>
 <body>
@@ -821,6 +828,27 @@
   // Must match CAST_NAMESPACE in the app's Chromecast integration.
   const NAMESPACE = 'urn:x-cast:com.killerpool.state';
   const stage = document.getElementById('stage');
+  // Shrinks each big name until no word is wider than its space; a name of
+  // two or more words may wrap between the words (fit-2 tightens the lines).
+  function fitNames() {
+    stage.querySelectorAll('.tv-name, .ch-name').forEach(el => {
+      el.style.fontSize = ''; el.classList.remove('fit-2');
+      // The player number (#2) sits beside the name; leave it out of the measuring.
+      const tags = [...el.querySelectorAll('.kb-namenum')]; tags.forEach(t => t.style.display = 'none');
+      const words = [...el.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join(' ').trim().split(/\s+/).length;
+      let px = parseFloat(getComputedStyle(el).fontSize), min = px * 0.35;
+      const lineH = () => parseFloat(getComputedStyle(el).fontSize);
+      const fits = () => el.scrollWidth <= el.clientWidth + 1 && (words > 1 || el.getBoundingClientRect().height < lineH() * 1.5);
+      if (words > 1 && el.getBoundingClientRect().height > lineH() * 1.2) el.classList.add('fit-2');
+      while (!fits() && px > min) { px -= 2; el.style.fontSize = px + 'px'; }
+      // A two-word name that still needs 3+ lines shrinks until it takes 2.
+      if (words > 1) { el.classList.toggle('fit-2', el.getBoundingClientRect().height > lineH() * 1.2); while (el.getBoundingClientRect().height > lineH() * 2.2 && px > min) { px -= 2; el.style.fontSize = px + 'px'; } }
+      tags.forEach(t => t.style.display = '');
+    });
+  }
+  new MutationObserver(() => requestAnimationFrame(fitNames)).observe(stage, { childList: true, subtree: true });
+  window.addEventListener('resize', () => requestAnimationFrame(fitNames));
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => requestAnimationFrame(fitNames));
   // Poolco's own Cast app (owner 2026-11-18) loads this page with
   // ?app=poolco: its waiting screen is Poolco's from the first moment,
   // not Killer Pool's. Killer's Cast app loads it without, unchanged.
@@ -1267,7 +1295,9 @@
     return `<div class="tv-avatar">${inner}</div>`;
   }
   function bigNameHtml(name, num) {
-    return `<div class="kb-nowname"><span class="tv-name">${escapeHtml(name || '')}${num ? `<span class="kb-namenum">#${num}</span>` : ''}</span></div>`;
+    // No "#2" beside the big name (owner 2026-11-29: "we don't need it");
+    // the number is already in the avatar circle.
+    return `<div class="kb-nowname"><span class="tv-name">${escapeHtml(name || '')}</span></div>`;
   }
   function bigScanHtml(gameId, caption) {
     const svg = qrSvg(gameId);
