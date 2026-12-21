@@ -305,13 +305,14 @@ footer a { color: var(--night-text); }
 /* Site map footer, the same on every page (owner 2026-11-05): black in both
    themes, one column per app. Self-contained colours so it drops into any page. */
 .sitefoot { display: block; margin: 0; padding: 0; box-shadow: none; clip-path: none; font-size: 15px; background: #000; color: #A3AAB5; border-top: 1px solid #1A1D24; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-.sitefoot__in { max-width: 1240px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: 32px; }
+.sitefoot__in { max-width: 1240px; margin: 0 auto; padding: 48px max(20px, env(safe-area-inset-right, 0px)) calc(48px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 0px)); display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
 .sitefoot__brand { display: flex; flex-direction: column; gap: 10px; }
 .sitefoot__home { font: 900 30px/1 'Big Shoulders Display', 'Arial Narrow', sans-serif; text-transform: uppercase; color: #FFFFFF; text-decoration: none; }
 .sitefoot__brand p { margin: 0; font-size: 15px; line-height: 1.5; color: #A3AAB5; }
 .sitefoot__col { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .sitefoot__col h2 { margin: 0 0 4px; font: 700 13px/1.2 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #F2B84B; display: block; }
 .sitefoot__col:nth-of-type(2) h2 { color: #22D3EE; }
+.sitefoot__col:nth-of-type(3) h2 { color: #FF383C; }
 .sitefoot__links { display: flex; gap: 18px; margin-top: 4px; }
 .sitefoot__links a, .sitefoot__col a { font-size: 15px; line-height: 1.4; color: #E4E7EC; text-decoration: none; }
 .sitefoot__links a:hover { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
@@ -545,6 +546,13 @@ footer a { color: var(--night-text); }
       <a href="https://notshotclock.pocketpoolapp.com/support">Support</a>
       <a href="https://notshotclock.pocketpoolapp.com/privacy">Privacy</a>
       <a href="https://apps.apple.com/app/apple-store/id6815306099?pt=128809266&amp;ct=killer-footer&amp;mt=8">App Store</a>
+    </nav>
+    <nav class="sitefoot__col" aria-label="Poolco">
+      <h2>Poolco</h2>
+      <a href="https://poolco.pocketpoolapp.com/">Home</a>
+      <a href="https://poolco.pocketpoolapp.com/support">Support</a>
+      <a href="https://poolco.pocketpoolapp.com/privacy">Privacy</a>
+      <a href="https://apps.apple.com/app/apple-store/id6835058965?pt=128809266&amp;ct=killer-footer&amp;mt=8">App Store</a>
     </nav>
   </div>
 </footer>
